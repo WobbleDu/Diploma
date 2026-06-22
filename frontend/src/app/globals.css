@@ -1,0 +1,272 @@
+/* ==========================================
+   1. ПЕРЕМЕННЫЕ ЦВЕТОВ ДЛЯ ТЕМ
+   ========================================== */
+
+:root {
+  --bg-main: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-input: #334155;
+  --border-color: #475569;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --chat-empty: #64748b;
+  --msg-bot: #334155;
+  --msg-bot-border: #475569;
+  
+  --btn-danger-bg: #4a2020;        
+  --btn-danger-hover: #5c2929;
+  --btn-danger-text: #fca5a5;     
+}
+
+[data-theme="light"] {
+  --bg-main: #f1f5f9;
+  --bg-panel: #ffffff;
+  --bg-input: #f8fafc;
+  --border-color: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --chat-empty: #94a3b8;
+  --msg-bot: #e2e8f0;
+  --msg-bot-border: #cbd5e1;
+  
+  --btn-danger-bg: #fee2e2;        
+  --btn-danger-hover: #fca5a5;
+  --btn-danger-text: #991b1b;     
+}
+
+/* ==========================================
+   2. ГЛОБАЛЬНЫЕ СТИЛИ СТРАНИЦЫ И СЕТКА
+   ========================================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  background-color: var(--bg-main);
+  transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+/* ЦЕНТРАЛЬНАЯ РАБОЧАЯ ОБЛАСТЬ КЛИЕНТА (Отступы по 30% слева/справа реализованы через max-width и margin) */
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  max-width: 40%; /* Оставляем 40% по центру (30% + 40% + 30% = 100%) */
+  margin: 0 auto;  /* Центрируем блок на экране */
+  width: 100%;
+}
+
+/* ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ ОПЕРАТОРА (DRAWER) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 100vh;
+  background-color: var(--bg-panel);
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-color);
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+  
+  /* Эффект выезда */
+  transform: translateX(100%); /* По умолчанию скрыта за экраном справа */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+/* Класс активации выезжающей панели */
+.sidebar.open {
+  transform: translateX(0); /* Выезжает на экран */
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+/* ==========================================
+   3. ОКНО ЧАТА И КОМПОНЕНТЫ
+   ========================================== */
+
+.chatWindow {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-color: var(--bg-panel);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.emptyText {
+  color: var(--chat-empty);
+  text-align: center;
+  margin: auto;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  position: relative;
+  line-height: 1.4;
+  transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.senderLabel {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+.client {
+  align-self: flex-end;
+  background-color: #5e94f2;
+  color: white;
+}
+
+.bot {
+  align-self: flex-start;
+  background-color: var(--msg-bot);
+  border: 1px solid var(--msg-bot-border);
+  color: var(--text-main);
+}
+
+.operator {
+  align-self: flex-start;
+  background-color: #35b963;
+  color: white;
+}
+
+.time {
+  font-size: 10px;
+  opacity: 0.5;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.inputArea {
+  display: flex;
+  gap: 12px;
+}
+
+.input, .textarea {
+  flex: 1;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+}
+
+.textarea {
+  height: 80px;
+  resize: none;
+}
+
+/* ==========================================
+   4. КНОПКИ
+   ========================================== */
+
+.btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn:hover { background-color: #1d4ed8; }
+
+.btnSuccess { background-color: #059669; }
+.btnSuccess:hover { background-color: #047857; }
+
+.btnDanger { 
+  background-color: var(--btn-danger-bg); 
+  color: var(--btn-danger-text);
+  border: 1px solid transparent;
+}
+.btnDanger:hover { background-color: var(--btn-danger-hover); }
+[data-theme="light"] .btnDanger { border: 1px solid #fca5a5; }
+
+.btnTheme {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Отдельная плавающая кнопка для вызова панели оператора */
+.btnOperatorToggle {
+  background-color: #059669;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btnSmall {
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.hintCard {
+  background-color: var(--bg-panel);
+  border: 1px dashed #059669;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 15px 0;
+}
+
+.hintText {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.bot_active { background-color: #1e3a8a; color: #93c5fd; }
+.badge.operator_active { background-color: #064e3b; color: #6ee7b7; }
+.badge.closed { background-color: #7f1d1d; color: #fca5a5; }
+
+.mt10 { margin-top: 10px; }
+.w100 { width: 100%; padding: 12px; }
+.infoText, .waitingText { color: var(--text-muted); font-size: 13px; }
